@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☕ The Pitirat Blend - ติดต่อ/สั่งซื้อ</title>
+    <!-- โหลด Tailwind CSS CDN เพื่อใช้ในการออกแบบที่สวยงามและตอบสนอง (Responsive Design) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- **************************************** -->
+    <!-- ส่วนของ CSS (Style Sheet) -->
+    <!-- **************************************** -->
+    <style>
+        /* ตั้งค่าฟอนต์หลักให้ดูโมเดิร์นและรองรับภาษาไทย */
+        body {
+            font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+            background-color: #F8F5F2; /* สีพื้นหลังโทนอุ่น คล้ายกระดาษ/ครีม */
+        }
+        /* สีหลักของแบรนด์กาแฟ (Dark Coffee Brown) */
+        .brand-primary {
+            background-color: #3C2F2F;
+        }
+        .text-brand-primary {
+            color: #3C2F2F;
+        }
+        /* สีเน้น (Cream/Gold) */
+        .brand-accent {
+            background-color: #D4A373;
+        }
+        .text-brand-accent {
+            color: #D4A373;
+        }
+        /* Style สำหรับ Input */
+        .input-style {
+            padding: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 0.5rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .input-style:focus {
+            border-color: #D4A373;
+            box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.4);
+            outline: none;
+        }
+        .submit-btn {
+            background-color: #3C2F2F;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .submit-btn:hover {
+            background-color: #554444;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 1. ส่วนหัว (Sticky Header/Navigation) -->
+    <header class="sticky top-0 z-50 shadow-lg brand-primary text-white">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <!-- โลโก้แบรนด์ -->
+            <a href="#" class="text-2xl font-bold tracking-wider text-brand-accent">The Pitirat Blend</a>
+
+            <!-- เมนูสำหรับ Desktop (เป็น Placeholder) -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-lg font-medium hover:text-brand-accent transition duration-300">หน้าหลัก</a>
+                <a href="menu.html"  class="text-lg font-medium hover:text-brand-accent transition duration-300">เมนู</a>
+                <a href="story.html" class="text-lg font-medium hover:text-brand-accent transition duration-300">เรื่องราวของเรา</a>
+                <a href="at.html"  class="text-lg font-medium hover:text-brand-accent transition duration-300">สาขาและที่ตั้ง</a>
+                <a href="buy.html"  class="text-lg font-bold text-brand-accent transition duration-300 border-b-2 border-brand-accent pb-1">ติดต่อ/สั่งซื้อ</a>
+            </div>
+
+            <!-- ปุ่ม Mobile Menu -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md hover:bg-opacity-75 transition duration-300 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden absolute w-full brand-primary shadow-xl">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col items-center">
+                <a href="index.html" class="block px-3 py-2 text-base font-medium hover:text-brand-accent transition duration-300 w-full text-center">หน้าหลัก</a>
+                <a href="menu.html"  class="block px-3 py-2 text-base font-medium hover:text-brand-accent transition duration-300 w-full text-center">เมนู</a>
+                <a href="story.html" class="block px-3 py-2 text-base font-medium hover:text-brand-accent transition duration-300 w-full text-center">เรื่องราวของเรา</a>
+                <a href="at.html"  class="block px-3 py-2 text-base font-medium hover:text-brand-accent transition duration-300 w-full text-center">สาขาและที่ตั้ง</a>
+                <a href="buy.html"  class="block px-3 py-2 text-base font-bold text-brand-accent transition duration-300 w-full text-center">ติดต่อ/สั่งซื้อ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. เนื้อหาหลักของเว็บไซต์ (เฉพาะ Contact/Order Page) -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <!-- ===== PAGE 5: ติดต่อ/สั่งซื้อ (CONTACT & ORDER) ===== -->
+        <section id="contact">
+            <h2 class="text-5xl font-extrabold text-brand-primary text-center mb-6 border-b-4 border-brand-accent pb-2">ติดต่อและสั่งซื้อล่วงหน้า</h2>
+            <p class="text-center text-xl text-gray-700 mb-12">ไม่ว่าจะเป็นการสอบถามข้อมูล หรือสั่งกาแฟสำหรับงานเลี้ยง เรายินดีบริการครับ</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                
+                <!-- คอลัมน์ซ้าย: ข้อมูลติดต่อ -->
+                <div class="lg:col-span-1 bg-white p-8 rounded-2xl shadow-xl h-full">
+                    <h3 class="text-3xl font-bold text-brand-accent mb-4">ข้อมูลติดต่อ</h3>
+                    <div class="space-y-4 text-lg text-gray-700">
+                        <p><strong>ที่อยู่:</strong> ดูที่หน้าสาขาและที่ตั้ง</p>
+                        <p><strong>อีเมล:</strong> contact@artisanblend.com</p>
+                        <p><strong>โทรศัพท์:</strong> 099-XXX-XXXX</p>
+                        
+                        <h4 class="text-2xl font-bold text-brand-primary pt-4">ช่องทางโซเชียล</h4>
+                        <div class="flex space-x-4">
+                            <!-- Placeholder Icons for Social Media -->
+                            <span class="text-3xl text-gray-600 hover:text-brand-accent transition duration-300">FB</span>
+                            <span class="text-3xl text-gray-600 hover:text-brand-accent transition duration-300">IG</span>
+                            <span class="text-3xl text-gray-600 hover:text-brand-accent transition duration-300">Line</span>
+                        </div>
+
+                        <h4 class="text-2xl font-bold text-brand-primary pt-4">บริการจัดเลี้ยง/สั่งล่วงหน้า</h4>
+                        <p>สำหรับงานอีเวนต์ หรือการสั่งซื้อปริมาณมาก ติดต่อเราโดยตรงเพื่อรับข้อเสนอพิเศษ</p>
+                    </div>
+                </div>
+
+                <!-- คอลัมน์ขวา: แบบฟอร์มติดต่อ -->
+                <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-xl">
+                    <h3 class="text-3xl font-bold text-brand-primary mb-6">ส่งข้อความถึงเรา</h3>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-lg font-medium text-gray-700 mb-2">ชื่อ - นามสกุล *</label>
+                            <input type="text" id="name" name="name" required class="input-style" placeholder="ชื่อของคุณ">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-lg font-medium text-gray-700 mb-2">อีเมล *</label>
+                            <input type="email" id="email" name="email" required class="input-style" placeholder="email@example.com">
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-lg font-medium text-gray-700 mb-2">หัวข้อเรื่อง *</label>
+                            <select id="subject" name="subject" required class="input-style appearance-none bg-white">
+                                <option value="">--- กรุณาเลือกหัวข้อ ---</option>
+                                <option value="general">สอบถามข้อมูลทั่วไป</option>
+                                <option value="catering">สั่งกาแฟสำหรับงานจัดเลี้ยง</option>
+                                <option value="feedback">ข้อเสนอแนะ/ร้องเรียน</option>
+                                <option value="product">สอบถามเรื่องสินค้า/เมล็ดกาแฟ</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-lg font-medium text-gray-700 mb-2">ข้อความ *</label>
+                            <textarea id="message" name="message" rows="5" required class="input-style" placeholder="รายละเอียดที่คุณต้องการติดต่อ..."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn w-full lg:w-auto">
+                            ส่งข้อความ
+                        </button>
+
+                        <div id="status-message" class="mt-4 p-3 hidden rounded-lg text-center font-semibold"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 3. ส่วนท้าย (Footer) - แสดงข้อมูลติดต่อและลิขสิทธิ์ -->
+    <footer class="brand-primary text-white py-8 mt-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-4">
+                <a href="#" class="text-brand-accent text-2xl font-bold">The Pitirat Blend</a>
+            </div>
+            <p class="text-sm mb-2">โทร: 099-XXX-XXXX | อีเมล: info@pitiratblend.com</p>
+            <div class="flex justify-center space-x-4 text-lg mb-4">
+                <a href="#" class="hover:text-brand-accent transition duration-300">Facebook</a>
+                <a href="#" class="hover:text-brand-accent transition duration-300">Instagram</a>
+            </div>
+            <p class="text-xs text-gray-400">&copy; 2025 The Pitirat Blend. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- **************************************** -->
+    <!-- ส่วนของ JavaScript (Logic) -->
+    <!-- **************************************** -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Logic สำหรับ Mobile Menu
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+            });
+
+            // Logic สำหรับการส่งแบบฟอร์ม (Placeholder - ไม่มีการส่งจริง)
+            const form = document.getElementById('contact-form');
+            const statusMessage = document.getElementById('status-message');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); 
+                
+                // แสดงข้อความว่าส่งสำเร็จ
+                statusMessage.classList.remove('hidden');
+                statusMessage.classList.add('bg-green-100', 'text-green-800');
+                statusMessage.textContent = '✅ ขอบคุณครับ! ข้อความของคุณถูกส่งเรียบร้อยแล้ว เราจะติดต่อกลับโดยเร็วที่สุด';
+
+                // เคลียร์ฟอร์ม
+                form.reset();
+
+                // ซ่อนข้อความสถานะหลังจาก 5 วินาที
+                setTimeout(() => {
+                    statusMessage.classList.add('hidden');
+                    statusMessage.classList.remove('bg-green-100', 'text-green-800');
+                    statusMessage.textContent = '';
+                }, 5000); 
+            });
+        });
+    </script>
+
+</body>
+</html>

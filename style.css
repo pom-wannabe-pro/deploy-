@@ -1,0 +1,29 @@
+ /* ตั้งค่าฟอนต์หลักให้ดูโมเดิร์นและรองรับภาษาไทย */
+        body {
+            font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+            background-color: #F8F5F2; /* สีพื้นหลังโทนอุ่น คล้ายกระดาษ/ครีม */
+        }
+        /* สีหลักของแบรนด์กาแฟ (Dark Coffee Brown) */
+        .brand-primary {
+            background-color: #3C2F2F;
+        }
+        .text-brand-primary {
+            color: #3C2F2F;
+        }
+        /* สีเน้น (Cream/Gold) */
+        .brand-accent {
+            background-color: #D4A373;
+        }
+        .text-brand-accent {
+            color: #D4A373;
+        }
+        /* สไตล์สำหรับภาพ Hero Section */
+        #home-hero {
+            background-image: url('https:/lh3.googleusercontent.com/d/1nXlIjzx_ufJcr0332DjkS2WcBbbS7nR_');
+            background-size: cover;
+            background-position: center;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }

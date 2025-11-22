@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☕ The Pitirat Blend - เรื่องราวของเรา</title>
+    <!-- โหลด Tailwind CSS CDN เพื่อใช้ในการออกแบบที่สวยงามและตอบสนอง (Responsive Design) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- **************************************** -->
+    <!-- ส่วนของ CSS (Style Sheet) -->
+    <!-- **************************************** -->
+    <style>
+        /* ตั้งค่าฟอนต์หลักให้ดูโมเดิร์นและรองรับภาษาไทย */
+        body {
+            font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+            background-color: #F8F5F2; /* สีพื้นหลังโทนอุ่น คล้ายกระดาษ/ครีม */
+        }
+        /* สีหลักของแบรนด์กาแฟ (Dark Coffee Brown) */
+        .brand-primary {
+            background-color: #3C2F2F;
+        }
+        .text-brand-primary {
+            color: #3C2F2F;
+        }
+        /* สีเน้น (Cream/Gold) */
+        .brand-accent {
+            background-color: #D4A373;
+        }
+        .text-brand-accent {
+            color: #D4A373;
+        }
+        /* คลาสสำหรับภาพที่ไม่ใช่ภาพหลัก (Faded/Scaled) */
+        .slide-inactive {
+            opacity: 0.5;
+            transform: scale(0.9);
+        }
+        /* คลาสสำหรับภาพหลัก (Active/Full View) */
+        .slide-active {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 1. ส่วนหัว (Sticky Header/Navigation) -->
+    <header class="sticky top-0 z-50 shadow-lg brand-primary text-white">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <!-- โลโก้แบรนด์ -->
+            <a href="#" class="text-2xl font-bold tracking-wider text-brand-accent">The Pitirat Blend</a>
+
+            <!-- เมนูสำหรับ Desktop (เป็น Placeholder) -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html"class="text-lg font-medium hover:text-brand-accent transition duration-300">หน้าหลัก</a>
+                <a href="menu.html" class="text-lg font-medium hover:text-brand-accent transition duration-300">เมนู</a>
+                <a href="story.html"class="text-lg font-bold text-brand-accent transition duration-300 border-b-2 border-brand-accent pb-1">เรื่องราวของเรา</a>
+                <a href="at.html"  class="text-lg font-medium hover:text-brand-accent transition duration-300">สาขาและที่ตั้ง</a>
+                <a href="buy.html"  class="text-lg font-medium hover:text-brand-accent transition duration-300">ติดต่อ/สั่งซื้อ</a>
+            </div>
+
+            <!-- ปุ่ม Mobile Menu -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md hover:bg-opacity-75 transition duration-300 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden absolute w-full brand-primary shadow-xl">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col items-center">
+                <a href="index.html" class="block px-3 py-2 text-base font-medium hover:text-brand-accent transition duration-300 w-full text-center">หน้าหลัก</a>
+                <a href="menu.html"  class="block px-3 py-2 text-base font-medium hover:text-brand-accent transition duration-300 w-full text-center">เมนู</a>
+                <a href="story.html" class="block px-3 py-2 text-base font-bold text-brand-accent transition duration-300 w-full text-center">เรื่องราวของเรา</a>
+                <a href="at.html"  class="block px-3 py-2 text-base font-medium hover:text-brand-accent transition duration-300 w-full text-center">สาขาและที่ตั้ง</a>
+                <a href="buy.html"  class="block px-3 py-2 text-base font-medium hover:text-brand-accent transition duration-300 w-full text-center">ติดต่อ/สั่งซื้อ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. เนื้อหาหลักของเว็บไซต์ (About Us Page with Slider) -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <!-- ===== PAGE: เรื่องราวของเรา (ABOUT US) ===== -->
+        <section id="about">
+            <h2 class="text-5xl font-extrabold text-brand-primary text-center mb-10 border-b-4 border-brand-accent pb-2">เรื่องราวของเรา</h2>
+            <div class="flex flex-col lg:flex-row gap-10 items-center">
+                
+                <!-- ภาชนะบรรจุ Image Slider -->
+                <div id="carousel-wrapper" class="relative lg:w-1/2 w-full mx-auto">
+                    
+                    <!-- Viewport: ส่วนที่แสดงภาพ. ใช้ padding-x เพื่อให้ภาพถัดไป/ก่อนหน้าโผล่ออกมา -->
+                    <div id="carousel-viewport" class="relative overflow-hidden  aspect-[4/3] px-10 md:px-16"> 
+                        
+                        <!-- Inner container: Flex row ที่เลื่อนตามแกน X -->
+                        <div id="slides-container" class="flex h-full transition-transform duration-500 ease-in-out">
+                            
+                            <!-- Slide 1: กำหนดความกว้างให้แต่ละ slide เป็น 100% ของ viewport ที่กำหนดไว้ -->
+                            <div class="slide-wrapper flex-shrink-0" style="width: 100%;">
+                                <img id="slide-1"   
+                                    src="https:/lh3.googleusercontent.com/d/1O3B6OvhE9N79Wef9d76bBt73NHzA_OYd" 
+                                    alt="ภาพการคั่วกาแฟ" 
+                                    class="slide-item w-full h-full object-cover rounded-xl transition-all duration-500 ease-in-out slide-active" />
+                            </div>
+                            
+                            <!-- Slide 2 -->
+                            <div class="slide-wrapper flex-shrink-0" style="width: 100%;">
+                                <img id="slide-2" 
+                                    src="https:/lh3.googleusercontent.com/d/1-cME8_qF-kZJ_x3b6AFkYwWYFste7Ni1" 
+                                    alt="ภาพบาริสต้าทำลาเต้อาร์ต" 
+                                    class="slide-item w-full h-full object-cover rounded-xl transition-all duration-500 ease-in-out slide-inactive" />
+                            </div>
+
+                            <!-- Slide 3 -->
+                            <div class="slide-wrapper flex-shrink-0" style="width: 100%;">
+                                <img id="slide-3" 
+                                    src="https:/lh3.googleusercontent.com//d/1MLNi_XmLJMTqqxYCNmVaTqE0sGT92Yhr" 
+                                    alt="ภาพบรรยากาศร้านอบอุ่น" 
+                                    class="slide-item w-full h-full object-cover rounded-xl transition-all duration-500 ease-in-out slide-inactive" />
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- ปุ่มนำทาง (Prev) -->
+                    <button id="prev-btn" class="absolute left-0 md:left-4 top-1/2 transform -translate-y-1/2 brand-primary text-white p-3 rounded-full hover:bg-opacity-80 transition duration-300 opacity-80 shadow-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <!-- ปุ่มนำทาง (Next) -->
+                    <button id="next-btn" class="absolute right-0 md:right-4 top-1/2 transform -translate-y-1/2 brand-primary text-white p-3 rounded-full hover:bg-opacity-80 transition duration-300 opacity-80 shadow-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                <!-- เนื้อหาส่วนข้อความ -->
+                <div class="lg:w-1/2">
+                    <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                        The Artisan Blend ถือกำเนิดขึ้นจากความรักในรสชาติของกาแฟและความหลงใหลในศิลปะการคั่ว เราเชื่อว่ากาแฟที่ดีเริ่มต้นจากเมล็ดพันธุ์ที่ดีที่สุด
+                        นั่นคือเหตุผลที่เราเดินทางไปทั่วโลกเพื่อคัดสรรเมล็ดกาแฟคุณภาพเยี่ยมจากแหล่งเพาะปลูกที่ยั่งยืน
+                    </p>
+                    <h3 class="text-3xl font-bold text-brand-primary mb-4 border-l-4 border-brand-accent pl-3">ปรัชญาของเรา</h3>
+                    <ul class="space-y-3 text-gray-700 text-lg list-disc ml-5">
+                        <li>**คุณภาพ:** ทุกเมล็ดต้องผ่านมาตรฐานการคั่วที่เข้มงวดที่สุด</li>
+                        <li>**ชุมชน:** สนับสนุนเกษตรกรท้องถิ่นและสร้างสรรค์พื้นที่แห่งการแบ่งปัน</li>
+                        <li>**นวัตกรรม:** ไม่หยุดนิ่งในการสร้างสรรค์เครื่องดื่มและเมนูใหม่ๆ</li>
+                    </ul>
+                    <p class="text-lg text-gray-700 leading-relaxed mt-6 italic font-semibold text-brand-primary">
+                        "ทุกหยดคือความตั้งใจ ทุกแก้วคือศิลปะ" - คำมั่นสัญญาของเรา
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 3. ส่วนท้าย (Footer) - แสดงข้อมูลติดต่อและลิขสิทธิ์ -->
+    <footer class="brand-primary text-white py-8 mt-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-4">
+                <a href="#" class="text-brand-accent text-2xl font-bold">The Pitirat Blend</a>
+            </div>
+            <p class="text-sm mb-2">โทร: 099-XXX-XXXX | อีเมล: info@pitiratblend.com</p>
+            <div class="flex justify-center space-x-4 text-lg mb-4">
+                <a href="#" class="hover:text-brand-accent transition duration-300">Facebook</a>
+                <a href="#" class="hover:text-brand-accent transition duration-300">Instagram</a>
+            </div>
+            <p class="text-xs text-gray-400">&copy; 2025 The Pitirat Blend. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- **************************************** -->
+    <!-- ส่วนของ JavaScript (Logic) -->
+    <!-- **************************************** -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Logic สำหรับ Mobile Menu
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+            });
+            
+            // Logic สำหรับ Image Carousel
+            const slidesContainer = document.getElementById('slides-container');
+            const slides = slidesContainer.querySelectorAll('.slide-item');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            let currentSlideIndex = 0;
+            const totalSlides = slides.length;
+
+            const updateSlide = (newIndex) => {
+                // คำนวณ Index ใหม่ (วนกลับเมื่อถึงขอบ)
+                if (newIndex >= totalSlides) {
+                    newIndex = 0;
+                } else if (newIndex < 0) {
+                    newIndex = totalSlides - 1;
+                }
+                currentSlideIndex = newIndex;
+
+                // 1. เลื่อนสไลด์: เลื่อน Slides Container โดยใช้ translateX
+                const slideWidth = 100; // 100% ของความกว้าง Slide Wrapper
+                slidesContainer.style.transform = `translateX(-${currentSlideIndex * slideWidth}%)`;
+
+                // 2. จัดการสถานะ Fading/Scaling
+                slides.forEach((slide, index) => {
+                    slide.classList.remove('slide-active', 'slide-inactive');
+                    if (index === currentSlideIndex) {
+                        // ภาพหลัก: เต็ม, ไม่จาง
+                        slide.classList.add('slide-active');
+                    } else {
+                        // ภาพอื่น: จาง, ย่อขนาด
+                        slide.classList.add('slide-inactive');
+                    }
+                });
+            };
+
+            prevBtn.addEventListener('click', () => {
+                updateSlide(currentSlideIndex - 1);
+            });
+
+            nextBtn.addEventListener('click', () => {
+                updateSlide(currentSlideIndex + 1);
+            });
+            
+            // Initial call to ensure classes are applied correctly
+            updateSlide(0); 
+
+            // Logic สำหรับการรองรับการสัมผัส (Touch/Swipe)
+            let touchStartX = 0;
+
+            slidesContainer.addEventListener('touchstart', (e) => {
+                touchStartX = e.touches[0].clientX;
+            });
+
+            slidesContainer.addEventListener('touchend', (e) => {
+                let touchEndX = e.changedTouches[0].clientX;
+                const touchDiff = touchStartX - touchEndX;
+
+                // กำหนดระยะห่างที่ถือว่าเป็นการ swipe (เช่น 50px)
+                if (Math.abs(touchDiff) > 50) {
+                    if (touchDiff > 0) {
+                        // Swipe ซ้าย (ไปภาพถัดไป)
+                        updateSlide(currentSlideIndex + 1);
+                    } else {
+                        // Swipe ขวา (ไปภาพก่อนหน้า)
+                        updateSlide(currentSlideIndex - 1);
+                    }
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>

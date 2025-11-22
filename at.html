@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☕ The Pitirat Blend - สาขาและที่ตั้ง</title>
+    <!-- โหลด Tailwind CSS CDN เพื่อใช้ในการออกแบบที่สวยงามและตอบสนอง (Responsive Design) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- **************************************** -->
+    <!-- ส่วนของ CSS (Style Sheet) -->
+    <!-- **************************************** -->
+    <style>
+        /* ตั้งค่าฟอนต์หลักให้ดูโมเดิร์นและรองรับภาษาไทย */
+        body {
+            font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+            background-color: #F8F5F2; /* สีพื้นหลังโทนอุ่น คล้ายกระดาษ/ครีม */
+        }
+        /* สีหลักของแบรนด์กาแฟ (Dark Coffee Brown) */
+        .brand-primary {
+            background-color: #3C2F2F;
+        }
+        .text-brand-primary {
+            color: #3C2F2F;
+        }
+        /* สีเน้น (Cream/Gold) */
+        .brand-accent {
+            background-color: #D4A373;
+        }
+        .text-brand-accent {
+            color: #D4A373;
+        }
+        .location-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .location-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.1), 0 5px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 1. ส่วนหัว (Sticky Header/Navigation) -->
+    <header class="sticky top-0 z-50 shadow-lg brand-primary text-white">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <!-- โลโก้แบรนด์ -->
+            <a href="#" class="text-2xl font-bold tracking-wider text-brand-accent">The Pitirat Blend</a>
+
+            <!-- เมนูสำหรับ Desktop (เป็น Placeholder) -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-lg font-medium hover:text-brand-accent transition duration-300">หน้าหลัก</a>
+                <a href="menu.html"  class="text-lg font-medium hover:text-brand-accent transition duration-300">เมนู</a>
+                <a href="story.html" class="text-lg font-medium hover:text-brand-accent transition duration-300">เรื่องราวของเรา</a>
+                <a href="at.html"  class="text-lg font-bold text-brand-accent transition duration-300 border-b-2 border-brand-accent pb-1">สาขาและที่ตั้ง</a>
+                <a href="buy.html"  class="text-lg font-medium hover:text-brand-accent transition duration-300">ติดต่อ/สั่งซื้อ</a>
+            </div>
+
+            <!-- ปุ่ม Mobile Menu -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md hover:bg-opacity-75 transition duration-300 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden absolute w-full brand-primary shadow-xl">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col items-center">
+                <a href="index.html" class="block px-3 py-2 text-base font-medium hover:text-brand-accent transition duration-300 w-full text-center">หน้าหลัก</a>
+                <a href="menu.html"  class="block px-3 py-2 text-base font-medium hover:text-brand-accent transition duration-300 w-full text-center">เมนู</a>
+                <a href="story.html" class="block px-3 py-2 text-base font-medium hover:text-brand-accent transition duration-300 w-full text-center">เรื่องราวของเรา</a>
+                <a href="at.html"  class="block px-3 py-2 text-base font-bold text-brand-accent transition duration-300 w-full text-center">สาขาและที่ตั้ง</a>
+                <a href="buy.html"  class="block px-3 py-2 text-base font-medium hover:text-brand-accent transition duration-300 w-full text-center">ติดต่อ/สั่งซื้อ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. เนื้อหาหลักของเว็บไซต์ (เฉพาะ Locations Page) -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <!-- ===== PAGE 4: สาขาและที่ตั้ง (LOCATIONS) ===== -->
+        <section id="location">
+            <h2 class="text-5xl font-extrabold text-brand-primary text-center mb-6 border-b-4 border-brand-accent pb-2">สาขาและที่ตั้ง</h2>
+            <p class="text-center text-xl text-gray-700 mb-12">ค้นพบมุมโปรดของคุณได้แล้ววันนี้ เราพร้อมเสิร์ฟกาแฟพรีเมียมในบรรยากาศอบอุ่น</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                
+                <!-- Card สาขา 1: Central Business District -->
+                <div class="location-card bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d247.73506532105299!2d101.286181643617!3d6.551823905283825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31b375003180bd6f%3A0x2b013369ce683439!2z4Lij4LmJ4Liy4LiZ4LiC4Liy4Lii4LiC4Lit4LiH4LiK4Liz4LiW4LiZ4LiZ4Liq4Lit4LiH4Lie4Li14LmI4LiZ4LmJ4Lit4LiH!5e0!3m2!1sth!2sth!4v1762745447935!5m2!1sth!2sth" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"alt="แผนที่สาขากลางเมือง" class="w-full h-64 object-cover"></iframe>
+                    <div class="p-8">
+                        <h3 class="text-3xl font-bold text-brand-primary mb-3 border-b border-brand-accent pb-2">สาขากลางเมือง (Central Branch)</h3>
+                        
+                        <div class="space-y-3 text-lg text-gray-700">
+                            <p><strong>ที่อยู่:</strong> 23 ถนน สองพี่น้อง สะเตง อำเภอเมืองยะลา ยะลา 95000</p>
+                            <p><strong>เวลาทำการ:</strong> จันทร์ - ศุกร์: 7:00 - 19:00 น. | เสาร์ - อาทิตย์: 9:00 - 18:00 น.</p>
+                            <p><strong>โทรศัพท์:</strong> 02-123-4567</p>
+                        </div>
+                        
+                        <a href="https://maps.app.goo.gl/c5x2Zpp3rX18fT6Q6" target="_blank" class="mt-5 inline-block brand-accent hover:bg-[#C08552] text-white font-semibold py-2 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                            นำทางด้วย Google Maps
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card สาขา 2: City Park Branch -->
+                <div class="location-card bg-white rounded-2xl shadow-xl overflow-hidden">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d441.43037831521156!2d101.29349821566628!3d6.532945675154501!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31b376817347e773%3A0x85ee863d3ae8a79a!2zRzdNVis0OUog4LiV4Liz4Lia4LilIOC4quC4sOC5gOC4leC4h-C4meC4reC4gSDguK3guLPguYDguKDguK3guYDguKHguLfguK3guIfguKLguLDguKXguLIg4Lii4Liw4Lil4LiyIDk1MDAw!5e0!3m2!1sth!2sth!4v1762746237994!5m2!1sth!2sth" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"alt="แผนที่สาขาใกล้สวนสาธารณะ" class="w-full h-64 object-cover"></iframe>                    <div class="p-8">
+                        <h3 class="text-3xl font-bold text-brand-primary mb-3 border-b border-brand-accent pb-2">สาขาซิตี้พาร์ค (City Park Branch)</h3>
+                        
+                        <div class="space-y-3 text-lg text-gray-700">
+                            <p><strong>ที่อยู่:</strong> G7MV+49J ตำบล สะเตงนอก อำเภอเมืองยะลา ยะลา 95000</p>
+                            <p><strong>เวลาทำการ:</strong> เปิดทุกวัน: 8:00 - 20:00 น.</p>
+                            <p><strong>โทรศัพท์:</strong> 02-987-6543</p>
+                        </div>
+                        
+                        <a href="https://maps.app.goo.gl/yLvqHoRPaPD5Crcr8" target="_blank" class="mt-5 inline-block brand-accent hover:bg-[#C08552] text-white font-semibold py-2 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                            นำทางด้วย Google Maps
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 3. ส่วนท้าย (Footer) - แสดงข้อมูลติดต่อและลิขสิทธิ์ -->
+    <footer class="brand-primary text-white py-8 mt-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-4">
+                <a href="#" class="text-brand-accent text-2xl font-bold">The Pitirat Blend</a>
+            </div>
+            <p class="text-sm mb-2">โทร: 099-XXX-XXXX | อีเมล: info@pitiratblend.com</p>
+            <div class="flex justify-center space-x-4 text-lg mb-4">
+                <a href="#" class="hover:text-brand-accent transition duration-300">Facebook</a>
+                <a href="#" class="hover:text-brand-accent transition duration-300">Instagram</a>
+            </div>
+            <p class="text-xs text-gray-400">&copy; 2025 The Pitirat Blend. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- **************************************** -->
+    <!-- ส่วนของ JavaScript (Logic) - สำหรับ Mobile Menu เท่านั้น -->
+    <!-- **************************************** -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // จัดการ Mobile Menu: สลับการแสดงผล
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+            });
+        });
+    </script>
+
+</body>
+</html>
